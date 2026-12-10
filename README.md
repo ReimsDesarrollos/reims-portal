@@ -11,6 +11,8 @@ Portal interno de REIMS Desarrollos para gestionar proyectos inmobiliarios y de 
    - `supabase/migrations/0002_seguridad.sql`
    - `supabase/migrations/0003_automatismos.sql`
 
+   (O, más simple: pegá entero `supabase/instalacion.sql`, que trae los tres juntos.)
+
    En *Authentication → Sign In / Providers* podés desactivar «Confirm email» si no querés que los usuarios confirmen por correo.
 2. **Vercel.** Importá este repositorio en [vercel.com/new](https://vercel.com/new). En *Environment Variables* cargá:
    - `NEXT_PUBLIC_SUPABASE_URL`
