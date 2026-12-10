@@ -538,6 +538,27 @@ export const MODULOS: Modulo[] = [
 
   // ───────────── Vista general ─────────────
   {
+    slug: "proyectos", titulo: "Proyectos", singular: "proyecto", tabla: "proyectos", permiso: "proyectos", ambito: "general",
+    columnas: ["nombre", "tipo", "ciudad", "moneda", "fecha_inicio", "fecha_fin", "estado"], orden: { columna: "nombre", asc: true },
+    campos: [
+      { nombre: "nombre", etiqueta: "Nombre del proyecto", tipo: "texto", requerido: true },
+      { nombre: "tipo", etiqueta: "Tipo", tipo: "opcion", opciones: ["desarrollo", "construccion", "inmobiliaria"], requerido: true },
+      cRazon,
+      { nombre: "moneda", etiqueta: "Moneda principal", tipo: "opcion", opciones: MONEDAS, requerido: true },
+      { nombre: "tipo_cambio", etiqueta: "Tipo de cambio de referencia", tipo: "numero" },
+      { nombre: "pais", etiqueta: "País", tipo: "texto" },
+      { nombre: "provincia", etiqueta: "Provincia", tipo: "texto" },
+      { nombre: "ciudad", etiqueta: "Ciudad", tipo: "texto" },
+      { nombre: "direccion", etiqueta: "Dirección", tipo: "texto" },
+      { nombre: "fecha_inicio", etiqueta: "Fecha de inicio", tipo: "fecha" },
+      { nombre: "fecha_fin", etiqueta: "Fecha de finalización", tipo: "fecha" },
+      { nombre: "tipo_construccion", etiqueta: "Tipo de construcción", tipo: "opcion", opciones: ["edificio en altura", "vivienda", "oficinas", "local comercial", "loteo", "otro"] },
+      { nombre: "modalidad_ajuste", etiqueta: "Modalidad de ajuste", tipo: "opcion", opciones: ["CAC", "UVA", "dólar", "precio fijo"] },
+      { nombre: "superficie_m2", etiqueta: "Superficie total m²", tipo: "numero" },
+      { nombre: "estado", etiqueta: "Estado", tipo: "opcion", opciones: ["activo", "pausado", "terminado"] },
+    ],
+  },
+  {
     slug: "proveedores", titulo: "Proveedores", singular: "proveedor", tabla: "proveedores", permiso: "proveedores", ambito: "general",
     columnas: ["razon_social", "cuit", "condicion_iva", "rubro", "telefono", "email", "activo"], orden: { columna: "razon_social", asc: true },
     campos: [

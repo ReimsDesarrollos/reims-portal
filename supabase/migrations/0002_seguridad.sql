@@ -14,6 +14,10 @@ do $$ begin
   if exists (select 1 from pg_namespace where nspname = 'auth') then
     execute 'drop trigger if exists on_auth_user_created on auth.users';
     execute 'create trigger on_auth_user_created after insert on auth.users for each row execute function public.crear_perfil()';
+    -- Al borrar un usuario de Supabase Auth se borra su perfil
+    if not exists (select 1 from pg_constraint where conname = 'perfiles_id_auth_fk') then
+      execute 'alter table perfiles add constraint perfiles_id_auth_fk foreign key (id) references auth.users(id) on delete cascade';
+    end if;
   end if;
 end $$;
 
@@ -162,3 +166,9 @@ insert into rubros (codigo, nombre, tipo) select * from (values
  ('16', 'Comercialización', 'egreso'), ('17', 'Impuestos', 'egreso'),
  ('90', 'Ventas de unidades', 'ingreso'), ('91', 'Aportes de inversores', 'ingreso')
 ) v(c, n, t) where not exists (select 1 from rubros where proyecto_id is null);
+
+-- Accesos explícitos para la API: solo usuarios autenticados (RLS decide qué ve cada uno).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+revoke all on all tables in schema public from anon;
