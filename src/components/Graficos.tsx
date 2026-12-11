@@ -4,7 +4,7 @@ import { mes as fmtMes } from "@/lib/formato";
 export function BarrasMensuales({ datos }: { datos: { mes: string; ingresos: number; egresos: number }[] }) {
   if (!datos.length) return <p className="text-sm text-reims-profundo/50 py-10 text-center">Sin movimientos todavía.</p>;
   const max = Math.max(1, ...datos.flatMap((d) => [d.ingresos, d.egresos]));
-  const ancho = 640, alto = 200, paso = ancho / datos.length, barra = Math.min(18, paso / 3);
+  const ancho = 1100, alto = 220, paso = ancho / datos.length, barra = Math.min(18, paso / 3);
   return (
     <div>
       <svg viewBox={`0 0 ${ancho} ${alto + 24}`} className="w-full h-auto" role="img" aria-label="Ingresos y egresos por mes">
@@ -16,7 +16,7 @@ export function BarrasMensuales({ datos }: { datos: { mes: string; ingresos: num
             <g key={d.mes}>
               <rect x={x - barra - 1} y={alto - hi} width={barra} height={hi} rx="2" fill="#3f9b6e"><title>{`Ingresos ${fmtMes(d.mes)}: ${d.ingresos.toLocaleString("es-AR")}`}</title></rect>
               <rect x={x + 1} y={alto - he} width={barra} height={he} rx="2" fill="#d9786f"><title>{`Egresos ${fmtMes(d.mes)}: ${d.egresos.toLocaleString("es-AR")}`}</title></rect>
-              <text x={x} y={alto + 16} textAnchor="middle" fontSize="10" fill="#5b726f">{fmtMes(d.mes)}</text>
+              <text x={x} y={alto + 16} textAnchor="middle" fontSize="14" fill="#5b726f">{fmtMes(d.mes)}</text>
             </g>
           );
         })}
