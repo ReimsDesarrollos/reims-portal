@@ -30,11 +30,19 @@ export default async function Cashflow({ params, searchParams }: { params: Promi
   const [{ data: rubros }, { data: proyectado }, { data: real }] = await Promise.all([
     s.from("rubros").select("id, nombre"),
     s.from("cashflow_proyectado").select("rubro_id, tipo, mes, monto").eq("proyecto_id", pid).eq("moneda", moneda),
-    s.from("movimientos_tesoreria").select("rubro_id, tipo, fecha, monto").eq("proyecto_id", pid).eq("moneda", moneda),
+    s.from("movimientos_tesoreria").select("rubro_id, tipo, fecha, monto, origen, transferencia_id").eq("proyecto_id", pid).eq("moneda", moneda),
   ]);
   const nombre = (id: string | null) => rubros?.find((r) => r.id === id)?.nombre ?? "Sin rubro";
   const lp: Linea[] = (proyectado ?? []).map((x) => ({ rubro: nombre(x.rubro_id), tipo: x.tipo, mes: String(x.mes).slice(0, 7), monto: Number(x.monto) }));
-  const lr: Linea[] = (real ?? []).map((x) => ({ rubro: nombre(x.rubro_id), tipo: x.tipo, mes: String(x.fecha).slice(0, 7), monto: Number(x.monto) }));
+  // Lo real se agrupa por rubro; si no tiene, por el origen del movimiento.
+  const categoria = (x: { rubro_id: string | null; origen: string | null; transferencia_id: string | null }) =>
+    x.rubro_id ? nombre(x.rubro_id)
+    : x.origen === "inversor" ? "Aportes de inversores"
+    : x.origen === "cobranza" ? "Ventas de unidades"
+    : x.origen === "pago" ? "Pagos a proveedores"
+    : x.transferencia_id ? "Cambio de moneda / transferencias"
+    : "Otros movimientos";
+  const lr: Linea[] = (real ?? []).map((x) => ({ rubro: categoria(x), tipo: x.tipo, mes: String(x.fecha).slice(0, 7), monto: Number(x.monto) }));
   const titulos: Record<string, string> = { proyectado: "Cashflow proyectado", real: "Cashflow real", comparativo: "Proyectado vs real" };
   const tab = (v: string) => `/p/${pid}/cashflow?vista=${v}&moneda=${moneda}`;
 
@@ -48,7 +56,7 @@ export default async function Cashflow({ params, searchParams }: { params: Promi
           {Object.entries(titulos).map(([v, t]) => <Link key={v} href={tab(v)} className={v === vista ? "boton" : "boton-sec"}>{t}</Link>)}
         </div>
         <section className="tarjeta p-5">
-          <BarrasMensuales datos={meses12(vista === "real" ? lr : lp)} />
+          <BarrasMensuales datos={meses12(vista === "proyectado" ? lp : lr)} />
         </section>
         {vista === "comparativo"
           ? <MatrizComparativa proyectado={lp} real={lr} moneda={moneda} />
