@@ -8,6 +8,11 @@
   --color-niebla: #f3f6f5;         /* Niebla: fondos secundarios */
   --color-reims-claro: #e3eeec;
   --color-linea: #dfe6e4;
+  /* Semáforo financiero: lo que entra en verde, lo que sale en rojo */
+  --color-ingreso: #1d7a4c;
+  --color-ingreso-fondo: #e4f6ec;
+  --color-egreso: #b4372f;
+  --color-egreso-fondo: #fcebea;
   --font-sans: var(--font-montserrat), system-ui, sans-serif;
 }
 
@@ -60,3 +65,27 @@ body {
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .tarjeta { background: white; border: 1px solid var(--color-linea); border-radius: 0.6rem; }
+
+/* ───────── Cashflow (matriz mensual) ───────── */
+.cf { border-collapse: separate; border-spacing: 0; font-size: 0.8rem; min-width: 100%; }
+.cf th, .cf td { padding: 0.5rem 0.7rem; border-bottom: 1px solid #eef2f1; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.cf thead th { font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: #5b726f; font-weight: 600; background: #fff; border-bottom: 1px solid var(--color-linea); }
+.cf .concepto { position: sticky; left: 0; z-index: 1; text-align: left; min-width: 13rem; background: var(--color-niebla); border-right: 1px solid var(--color-linea); }
+.cf thead .concepto { background: #fff; }
+.cf .sub .concepto { padding-left: 1.6rem; color: #5b726f; font-weight: 400; background: #fff; }
+.cf .sub td { color: #5b726f; }
+.cf .grupo td { font-weight: 600; }
+.cf .grupo-ingreso td, .cf .grupo-ingreso .concepto { background: var(--color-ingreso-fondo); color: var(--color-ingreso); }
+.cf .grupo-egreso td, .cf .grupo-egreso .concepto { background: var(--color-egreso-fondo); color: var(--color-egreso); }
+.cf .neto td, .cf .neto .concepto { background: #eceeea; font-weight: 600; }
+.cf .acumulado td, .cf .acumulado .concepto { background: var(--color-reims-claro); font-weight: 600; }
+.cf .sub .v-ingreso { color: var(--color-ingreso); }
+.cf .sub .v-egreso { color: var(--color-egreso); }
+.cf .pos { color: var(--color-ingreso); }
+.cf .neg { color: var(--color-egreso); }
+.cf .cero { color: #b8c4c1; font-weight: 400; }
+.cf .actual { box-shadow: inset 1px 0 0 #9fc1bd, inset -1px 0 0 #9fc1bd; }
+.cf thead .actual { color: var(--color-reims); }
+.cf .insignia { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.35rem; border-radius: 0.25rem; background: var(--color-reims); color: #fff; font-size: 0.55rem; letter-spacing: 0.08em; vertical-align: middle; }
+.cf .barra { height: 4px; border-radius: 2px; background: #e5ebe9; overflow: hidden; margin-top: 0.2rem; }
+.cf .barra i { display: block; height: 100%; background: var(--color-reims); }

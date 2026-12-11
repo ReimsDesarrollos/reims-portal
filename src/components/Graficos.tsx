@@ -14,16 +14,16 @@ export function BarrasMensuales({ datos }: { datos: { mes: string; ingresos: num
           const hi = (d.ingresos / max) * (alto - 10), he = (d.egresos / max) * (alto - 10);
           return (
             <g key={d.mes}>
-              <rect x={x - barra - 1} y={alto - hi} width={barra} height={hi} rx="2" fill="#417a77"><title>{`Ingresos ${fmtMes(d.mes)}: ${d.ingresos.toLocaleString("es-AR")}`}</title></rect>
-              <rect x={x + 1} y={alto - he} width={barra} height={he} rx="2" fill="#1f3533" opacity="0.35"><title>{`Egresos ${fmtMes(d.mes)}: ${d.egresos.toLocaleString("es-AR")}`}</title></rect>
+              <rect x={x - barra - 1} y={alto - hi} width={barra} height={hi} rx="2" fill="#3f9b6e"><title>{`Ingresos ${fmtMes(d.mes)}: ${d.ingresos.toLocaleString("es-AR")}`}</title></rect>
+              <rect x={x + 1} y={alto - he} width={barra} height={he} rx="2" fill="#d9786f"><title>{`Egresos ${fmtMes(d.mes)}: ${d.egresos.toLocaleString("es-AR")}`}</title></rect>
               <text x={x} y={alto + 16} textAnchor="middle" fontSize="10" fill="#5b726f">{fmtMes(d.mes)}</text>
             </g>
           );
         })}
       </svg>
       <div className="flex gap-4 text-xs mt-1">
-        <span className="flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-reims inline-block" /> Ingresos</span>
-        <span className="flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-reims-profundo/35 inline-block" /> Egresos</span>
+        <span className="flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-[#3f9b6e] inline-block" /> Ingresos</span>
+        <span className="flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-[#d9786f] inline-block" /> Egresos</span>
       </div>
     </div>
   );
