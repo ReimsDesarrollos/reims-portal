@@ -18,9 +18,10 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getUser();
+  // getClaims valida el token localmente (claves asimétricas) y solo consulta a Supabase si hace falta.
+  const { data } = await supabase.auth.getClaims();
   const publica = request.nextUrl.pathname.startsWith("/login");
-  if (!data.user && !publica) {
+  if (!data?.claims && !publica) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/login";
     return NextResponse.redirect(destino);

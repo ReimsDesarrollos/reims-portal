@@ -8,9 +8,11 @@ import GuiaInstalacion from "@/components/GuiaInstalacion";
 
 export default async function Marco({ pid, children }: { pid?: string; children: React.ReactNode }) {
   if (!configurado()) return <GuiaInstalacion />;
-  const u = await usuarioActual();
   const supabase = await crearClienteServidor();
-  const { data: proyectos } = await supabase.from("proyectos").select("id, nombre").order("nombre");
+  const [u, { data: proyectos }] = await Promise.all([
+    usuarioActual(),
+    supabase.from("proyectos").select("id, nombre").order("nombre"),
+  ]);
   const filtrar = (grupos: Grupo[]) =>
     grupos.map((g) => ({ ...g, enlaces: g.enlaces.filter((e) => u.puede(e.permiso)) })).filter((g) => g.enlaces.length);
 
