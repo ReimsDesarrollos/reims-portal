@@ -20,7 +20,8 @@ export async function proxy(request: NextRequest) {
 
   // getClaims valida el token localmente (claves asimétricas) y solo consulta a Supabase si hace falta.
   const { data } = await supabase.auth.getClaims();
-  const publica = request.nextUrl.pathname.startsWith("/login");
+  const ruta = request.nextUrl.pathname;
+  const publica = ruta.startsWith("/login") || ruta.startsWith("/auth/");
   if (!data?.claims && !publica) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/login";

@@ -79,7 +79,7 @@ export default function BarraLateral({ general, proyecto, usuario, proyectos }: 
         {renderGrupos(general, "g")}
       </nav>
       <div className="border-t border-white/10 px-4 py-3 text-[0.78rem] flex items-center justify-between">
-        <span className="truncate text-white/80">{usuario}</span>
+        <Link href="/cuenta/clave" className="truncate text-white/80 hover:text-white" title="Cambiar mi clave">{usuario}</Link>
         <form action="/salir" method="post"><button className="text-white/60 hover:text-white" title="Cerrar sesión"><Iconos.LogOut size={15} /></button></form>
       </div>
     </aside>

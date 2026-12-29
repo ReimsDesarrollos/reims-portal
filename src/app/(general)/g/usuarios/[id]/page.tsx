@@ -5,6 +5,7 @@ import SinPermiso from "@/components/SinPermiso";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { usuarioActual } from "@/lib/sesion";
 import { guardarUsuario } from "@/lib/acciones-admin";
+import LinkAcceso from "./LinkAcceso";
 
 export default async function Usuario({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -50,6 +51,7 @@ export default async function Usuario({ params }: { params: Promise<{ id: string
         </div>
         {ed && <button className="boton">Guardar</button>}
       </form>
+      {ed && id !== u.id && <div className="px-8 pb-8 max-w-4xl"><LinkAcceso id={id} /></div>}
     </>
   );
 }

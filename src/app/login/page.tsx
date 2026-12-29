@@ -5,7 +5,8 @@ import { configurado } from "@/lib/sesion";
 
 export const metadata = { title: "Ingresar" };
 
-export default function Login() {
+export default async function Login({ searchParams }: { searchParams: Promise<{ aviso?: string }> }) {
+  const { aviso } = await searchParams;
   if (!configurado()) return <GuiaInstalacion />;
   return (
     <div className="min-h-screen grid md:grid-cols-2">
@@ -21,6 +22,9 @@ export default function Login() {
           <Image src="/marca/logo-horizontal.png" alt="REIMS" width={170} height={38} className="md:hidden mb-8" />
           <p className="etiqueta">Portal de gestión</p>
           <h1 className="text-2xl font-light mt-1 mb-8">Ingresá a tu cuenta</h1>
+          {aviso === "link-vencido" && (
+            <p className="text-sm text-red-700 mb-4">El link ya se usó o venció. Pedí uno nuevo con «¿Olvidaste tu clave?» o pedíselo al administrador.</p>
+          )}
           <FormIngreso />
         </div>
       </div>

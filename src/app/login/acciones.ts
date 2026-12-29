@@ -8,6 +8,12 @@ export async function ingresar(_: unknown, form: FormData) {
   const modo = form.get("modo");
   const email = String(form.get("email") ?? "").trim();
   const password = String(form.get("password") ?? "");
+  if (modo === "olvido") {
+    const { urlSitio } = await import("@/lib/sitio");
+    await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${await urlSitio()}/cuenta/clave` });
+    // Mismo mensaje exista o no la cuenta, para no revelar qué mails están registrados.
+    return { ok: "Si ese mail tiene cuenta, te mandamos un link para elegir una clave nueva. Revisá también el correo no deseado." };
+  }
   if (modo === "registro") {
     const { error } = await supabase.auth.signUp({ email, password, options: { data: { nombre: String(form.get("nombre") ?? "") } } });
     if (error) return { error: traducir(error.message) };
