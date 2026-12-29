@@ -10,6 +10,16 @@ export async function GET(request: NextRequest) {
   const tipo = url.searchParams.get("type") as EmailOtpType | null;
   const destino = url.clone();
   destino.search = "";
+  const codigo = url.searchParams.get("code");
+  if (codigo) {
+    // "Olvidé mi clave" pedido desde este mismo navegador (flujo PKCE)
+    const supabase = await crearClienteServidor();
+    const { error } = await supabase.auth.exchangeCodeForSession(codigo);
+    if (!error) {
+      destino.pathname = "/cuenta/clave";
+      return NextResponse.redirect(destino);
+    }
+  }
   if (tokenHash && tipo) {
     const supabase = await crearClienteServidor();
     const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: tipo });
