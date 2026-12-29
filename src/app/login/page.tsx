@@ -1,5 +1,6 @@
 import Image from "next/image";
 import FormIngreso from "./FormIngreso";
+import SesionDesdeLink from "@/components/SesionDesdeLink";
 import GuiaInstalacion from "@/components/GuiaInstalacion";
 import { configurado } from "@/lib/sesion";
 
@@ -25,6 +26,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
           {aviso === "link-vencido" && (
             <p className="text-sm text-red-700 mb-4">El link ya se usó o venció. Pedí uno nuevo con «¿Olvidaste tu clave?» o pedíselo al administrador.</p>
           )}
+          <SesionDesdeLink />
           <FormIngreso />
         </div>
       </div>
